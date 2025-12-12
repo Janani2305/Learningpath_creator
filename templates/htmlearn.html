@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HTML & CSS Learning + Quiz + Certificate</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h2 { border-bottom: 2px solid #333; padding-bottom: 5px; }
+    .section { margin-bottom: 40px; }
+    .quiz-question { margin-bottom: 15px; }
+    .hidden { display: none; }
+    .pass-message { color: green; font-weight: bold; }
+    .fail-message { color: red; font-weight: bold; }
+    input[type="text"] { padding: 5px; width: 300px; }
+    button { padding: 10px 20px; font-size: 1rem; }
+  </style>
+</head>
+<body>
+
+  <h1>HTML & CSS Learning Course</h1>
+
+  <!-- Learning Material -->
+  <div id="learning-material">
+
+    <div class="section">
+      <h2>Beginner</h2>
+      <p>Introduction to HTML: Basic tags like <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;a&gt;</code>.</p>
+      <video controls width="320">
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <p><a href="https://www.w3schools.com/html/html_intro.asp" target="_blank" rel="noopener noreferrer">Beginner Notes (HTML Intro)</a></p>
+    </div>
+
+    <div class="section">
+      <h2>Intermediate</h2>
+      <p>CSS Basics: Selectors, Colors, Fonts, Box Model.</p>
+      <video controls width="320">
+        <source src="https://www.w3schools.com/css/trolltunga.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <p><a href="https://www.w3schools.com/css/css_intro.asp" target="_blank" rel="noopener noreferrer">Intermediate Notes (CSS Basics)</a></p>
+    </div>
+
+    <div class="section">
+      <h2>Advanced</h2>
+      <p>Advanced CSS: Flexbox, Grid, Animations.</p>
+      <video controls width="320">
+        <source src="https://www.w3schools.com/cssref/tryit.asp?filename=trycss3_flex" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <p><a href="https://www.w3schools.com/css/css3_flexbox.asp" target="_blank" rel="noopener noreferrer">Advanced Notes (Flexbox & Grid)</a></p>
+    </div>
+
+  </div>
+
+  <!-- Quiz Section -->
+  <div id="quiz-section" class="section">
+    <h2>Quiz: Test Your Knowledge</h2>
+    <form id="quiz-form">
+
+      <div class="quiz-question">
+        <p>1. What does HTML stand for?</p>
+        <label><input type="radio" name="q1" value="a" required> Hyper Text Markup Language</label><br />
+        <label><input type="radio" name="q1" value="b"> Home Tool Markup Language</label><br />
+        <label><input type="radio" name="q1" value="c"> Hyperlinks and Text Markup Language</label>
+      </div>
+
+      <div class="quiz-question">
+        <p>2. Which HTML tag is used to define an unordered list?</p>
+        <label><input type="radio" name="q2" value="a" required> &lt;ul&gt;</label><br />
+        <label><input type="radio" name="q2" value="b"> &lt;ol&gt;</label><br />
+        <label><input type="radio" name="q2" value="c"> &lt;li&gt;</label>
+      </div>
+
+      <div class="quiz-question">
+        <p>3. In CSS, which property controls the text size?</p>
+        <label><input type="radio" name="q3" value="a" required> font-style</label><br />
+        <label><input type="radio" name="q3" value="b"> font-size</label><br />
+        <label><input type="radio" name="q3" value="c"> text-size</label>
+      </div>
+
+      <!-- Add more questions as needed -->
+
+      <button type="submit">Submit Quiz</button>
+    </form>
+
+    <p id="result-message"></p>
+
+  </div>
+
+  <!-- Certificate Section -->
+  <div id="certificate-section" class="section hidden">
+    <h2>Congratulations! You Passed the Quiz</h2>
+    <p>Enter your name to generate your certificate:</p>
+    <input type="text" id="cert-name" placeholder="Your full name" />
+    <button id="generate-cert-btn">Generate Certificate</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    const correctAnswers = {
+      q1: 'a',
+      q2: 'a',
+      q3: 'b',
+      // Add correct answers here for all questions
+    };
+
+    const quizForm = document.getElementById('quiz-form');
+    const resultMessage = document.getElementById('result-message');
+    const certificateSection = document.getElementById('certificate-section');
+    const certNameInput = document.getElementById('cert-name');
+    const generateCertBtn = document.getElementById('generate-cert-btn');
+
+    quizForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      let score = 0;
+      const total = Object.keys(correctAnswers).length;
+
+      for (const [q, correctAns] of Object.entries(correctAnswers)) {
+        const userAnswer = quizForm.elements[q].value;
+        if (userAnswer === correctAns) {
+          score++;
+        }
+      }
+
+      const percent = (score / total) * 100;
+
+      if (percent >= 80) {
+        resultMessage.textContent = `You scored ${percent.toFixed(2)}%. You passed! 🎉`;
+        resultMessage.className = 'pass-message';
+        quizForm.style.display = 'none';
+        certificateSection.classList.remove('hidden');
+      } else {
+        resultMessage.textContent = `You scored ${percent.toFixed(2)}%. You need at least 80% to pass. Please try again.`;
+        resultMessage.className = 'fail-message';
+      }
+    });
+
+    generateCertBtn.addEventListener('click', () => {
+      const { jsPDF } = window.jspdf;
+      const name = certNameInput.value.trim();
+
+      if (!name) {
+        alert('Please enter your name to generate the certificate.');
+        return;
+      }
+
+      const doc = new jsPDF({
+        orientation: 'landscape',
+        unit: 'pt',
+        format: 'a4'
+      });
+
+      doc.setFontSize(30);
+      doc.text('Certificate of Completion', 300, 100, { align: 'center' });
+
+      doc.setFontSize(20);
+      doc.text(`This certificate is proudly presented to`, 300, 160, { align: 'center' });
+
+      doc.setFontSize(28);
+      doc.setTextColor('#1E90FF');
+      doc.text(name, 300, 210, { align: 'center' });
+
+      doc.setTextColor('#000000');
+      doc.setFontSize(20);
+      doc.text('for successfully completing the', 300, 260, { align: 'center' });
+
+      doc.setFontSize(26);
+      doc.setTextColor('#FF4500');
+      doc.text('HTML & CSS Learning Course', 300, 310, { align: 'center' });
+
+      doc.setFontSize(14);
+      const date = new Date().toLocaleDateString();
+      doc.text(`Date: ${date}`, 300, 350, { align: 'center' });
+
+      doc.save(`Certificate_${name.replace(/\s+/g, '_')}.pdf`);
+    });
+  </script>
+
+</body>
+</html>

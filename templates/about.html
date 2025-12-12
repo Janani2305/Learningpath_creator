@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About - LearnX Academy</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #000;
+      color: white;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    header, footer {
+      background: linear-gradient(180deg, #1a1a1a, #000);
+      color: white;
+      padding: 20px 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    header::after, footer::before {
+      content: "";
+      position: absolute;
+      height: 2px;
+      left: 40px;
+      right: 40px;
+      border-radius: 2px;
+    }
+
+    header::after {
+      bottom: 0;
+      background: linear-gradient(to right, violet, purple);
+    }
+
+    footer::before {
+      top: 0;
+      background: linear-gradient(to right, purple, violet);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    header nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    header nav a:hover {
+      color: violet;
+      text-decoration: underline;
+    }
+
+    .about-container {
+      background-color: #1a1a2e;
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 40px;
+      border-radius: 20px;
+      border: 1px solid violet;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0 20px rgba(148, 0, 211, 0.3);
+    }
+
+    h1, h2 {
+      color: violet;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .blur-card 
+    {
+      background-color: rgba(34, 34, 34, 0.7);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 20px rgba(186, 85, 211, 0.2);
+      border: 1px solid violet;
+      border-radius: 15px;
+      padding: 25px;
+      color: #ddd;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .blur-card h3 
+    {
+      color: violet;
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+
+    .blur-card:hover 
+    {
+      transform: translateY(-5px);
+      box-shadow: 0 0 30px rgba(238, 130, 238, 0.5);
+    }
+
+    .features-grid 
+    {
+      margin-top: 30px;
+    }
+
+    footer 
+    {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #ccc;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">LearnX Academy</div>
+    <nav>
+      <a href="{{ url_for('dashboard') }}">Home</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('courses') }}">Courses</a>
+      <a href="{{ url_for('recommended_courses') }}">Recommended</a>
+      <a href="{{ url_for('my_courses') }}">My Courses</a>
+      <a href="{{ url_for('customer_activities') }}">Ongoing</a>
+      <a href="{{ url_for('profile') }}">Profile</a>
+      <a href="{{ url_for('index') }}">Logout</a>
+    </nav>
+  </header>
+
+  <div class="about-container">
+    <h1>About LearnX Academy</h1>
+
+    <div class="blur-card mb-4">
+      <h3>Welcome to LearnX Academy</h3>
+      <p>We are an innovative platform dedicated to providing accessible, high-quality education that empowers learners to achieve their goals. With LearnX, you can gain in-demand skills through expertly designed courses tailored for real-world success.</p>
+    </div>
+
+    <div class="blur-card mb-4">
+      <h3>Our Mission</h3>
+      <p>To empower learners worldwide by offering engaging, accessible, and personalized learning experiences that bridge the gap between ambition and achievement.</p>
+    </div>
+
+    <h2>Key Features</h2>
+    <div class="row features-grid">
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="blur-card h-100">
+          <h3>Expert-led Courses</h3>
+          <p>Learn from industry leaders who bring real-world experience to the classroom.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="blur-card h-100">
+          <h3>Personalized Learning Paths</h3>
+          <p>Receive tailored course suggestions based on your interests and goals.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="blur-card h-100">
+          <h3>Interactive Content</h3>
+          <p>Engage with videos, quizzes, assignments, and projects to enhance your learning.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="blur-card h-100">
+          <h3>Progress Tracking</h3>
+          <p>Track your performance and stay motivated with real-time progress indicators.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="blur-card h-100">
+          <h3>Flexible Scheduling</h3>
+          <p>Access content anytime, anywhere—on desktop or mobile.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="blur-card h-100">
+          <h3>Community Support</h3>
+          <p>Join discussions, share ideas, and get feedback from mentors and peers.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="blur-card h-100">
+          <h3>Certificates of Completion</h3>
+          <p>Earn credentials for completing courses and showcase your skills.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 LearnX Academy | Powered by Flask & PostgreSQL
+  </footer>
+
+</body>
+</html>

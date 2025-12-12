@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Available Courses - LearningApp</title>
+    <style>
+        body, html {
+            margin: 0; padding: 0; background-color: #000;
+            font-family: 'Poppins', sans-serif;
+            color: #ccc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background: #000;
+            color: #ccc;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        header::after 
+        {
+            content: "";
+            position: absolute;
+            height: 2px;
+            left: 40px; right: 40px;
+            bottom: 0;
+            border-radius: 2px;
+            background: linear-gradient(to right, violet, purple);
+        }
+        
+        header .logo 
+        {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        header nav a 
+        {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            font-size: 0.8rem;
+        }
+
+        header nav a:hover,
+        header nav a.active 
+        {
+            color: violet;
+            text-decoration: underline;
+        }
+
+        /* Container & heading */
+        .container {
+            flex-grow: 1;
+            margin: 40px auto;
+            max-width: 1200px;
+            padding: 0 15px;
+        }
+
+        h2 {
+            color: violet;
+            font-weight: 700;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        /* Grid for courses */
+        #coursesContainer {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        /* Individual course cards */
+
+        .card {
+            background-color: rgba(34, 34, 34, 0.75);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 25px rgba(186, 85, 211, 0.3);
+            border: 1.5px solid violet;
+            border-radius: 20px;
+            padding: 50px 40px;
+            color: #ddd;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card h4 {
+            color: white !important;
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .card p {
+            flex-grow: 1;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 40px rgba(238, 130, 238, 0.6);
+        }
+
+        .btn-primary {
+            background-color: transparent !important;
+            border: 2.5px solid violet !important;
+            color: violet !important;
+            padding: 12px 28px;
+            font-weight: 700;
+            border-radius: 12px;
+            transition: box-shadow 0.3s ease, color 0.3s ease, background-color 0.3s ease;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 15px 4px violet;
+            color: #fff !important;
+            background-color: rgba(186, 85, 211, 0.3) !important;
+        }
+
+        footer {
+            background: #000;
+            color: #ccc;
+            text-align: center;
+            font-size: 0.9rem;
+            padding: 20px 40px;
+            margin-top: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        footer::before {
+            content: "";
+            position: absolute;
+            height: 2px;
+            left: 40px; right: 40px;
+            top: 0;
+            border-radius: 2px;
+            background: linear-gradient(to right, purple, violet);
+        }
+
+        /* Responsive */
+        @media (max-width: 991px) 
+        {
+           #coursesContainer 
+           {
+              grid-template-columns: repeat(2, 1fr);
+           }
+        }
+
+        @media (max-width: 575px) 
+        {
+            #coursesContainer 
+            {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">LearnX Academy</div>
+    <nav>
+        <a href="#" class="active">Courses</a>
+        <a href="#">My Profile</a>
+        <a href="#">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Available Courses</h2>
+
+    <div id="coursesContainer">
+        {% for course in courses %}
+        <div class="card">
+            <h4>{{ course[1] }}</h4>
+            <p>{{ course[2] }}</p>
+            <form action="{{ url_for('register_course') }}" method="POST" style="margin:0;">
+                <input type="hidden" name="course_id" value="{{ course[0] }}" />
+                <button type="submit" class="btn-primary">Start Learning</button>
+            </form>
+       </div>
+    {% endfor %}
+    </div>
+</div>
+<footer>
+</footer>
+</body>
+</html>

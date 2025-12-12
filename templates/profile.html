@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profile - LearnX Academy</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    html, body 
+    {
+      margin: 0;
+      padding: 0;
+      background-color: #000;
+      color: #ccc;
+      font-family: Arial, sans-serif;
+    }
+
+    .header 
+    {
+      width: 100%;
+      padding: 20px;
+      background-color: #111;
+      text-align: center;
+      color: violet;
+      font-size: 1.8rem;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(186, 85, 211, 0.2);
+    }
+
+    .main 
+    {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 40px;
+    }
+
+    .left-panel, .right-panel 
+    {
+      flex: 1 1 50%;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .profile-box 
+    {
+      background: rgba(34, 34, 34, 0.95);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow:
+        0 0 25px rgba(186, 85, 211, 0.6),
+        inset 0 0 10px rgba(255, 255, 255, 0.02);
+      max-width: 600px;
+      margin: auto;
+    }
+
+    h2, h3, h4 
+    {
+      color: violet;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .profile-row 
+    {
+      margin-bottom: 1.5rem;
+    }
+
+    .profile-label 
+    {
+      font-weight: bold;
+      color: #bbb;
+      margin-bottom: 0.3rem;
+    }
+
+    .profile-value 
+    {
+      padding: 12px 18px;
+      font-size: 1rem;
+      color: #eee;
+      border-bottom: 1px solid #444;
+      transition: border 0.3s, box-shadow 0.3s;
+    }
+
+    .profile-value:hover 
+    {
+      border-color: #cc99ff;
+      box-shadow: 0 0 4px #cc99ff;
+    }
+
+    .btn-edit 
+    {
+      background-color: transparent;
+      border: 2px solid violet;
+      color: violet;
+      font-weight: bold;
+      padding: 12px 30px;
+      border-radius: 10px;
+      display: block;
+      margin: 30px auto 0 auto;
+      text-align: center;
+      transition: box-shadow 0.3s;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-edit:hover 
+    {
+      box-shadow: 0 0 15px violet;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .calendar
+    {
+      border: 2px solid rgba(204, 153, 255, 0.3);
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(204, 153, 255, 0.3);
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      background-color: #222;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .calendar table 
+    {
+      width: 100%;
+      margin-top: 10px;
+      border-collapse: collapse;
+    }
+
+    .calendar th {
+      color: #ccc;
+      padding: 6px 0;
+    }
+
+    .calendar td {
+      padding: 10px;
+      border-radius: 4px;
+      cursor: default;
+      text-align: center;
+      transition: background-color 0.3s, box-shadow 0.3s;
+    }
+
+    .calendar td.today 
+    {
+      border: 2px solid #cc99ff;
+      box-shadow: 0 0 10px #cc99ff;
+      border-radius: 6px;
+    }
+
+    .calendar .nav 
+    {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #cc99ff;
+      margin-bottom: 10px;
+    }
+
+    .calendar .nav button 
+    {
+      background: none;
+      border: none;
+      color: #cc99ff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .calendar .nav button:hover 
+    {
+      color: violet;
+    }
+
+    .about-html 
+    {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      border-radius: 10px;
+      border: 2px solid #cc99ff;
+      box-shadow: inset 0 0 8px #111, 0 0 10px rgba(204, 153, 255, 0.6);
+      margin-top: 30px;
+      color: #ddd;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media (max-width: 900px) 
+    {
+      .left-panel, .right-panel 
+      {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">👤 LearnX Academy – Profile</div>
+  <div class="main">
+    <div class="left-panel">
+      <div class="profile-box">
+        <h2>My Profile</h2>
+        <div class="profile-info">
+          <div class="profile-row"><div class="profile-label">Full Name</div><div class="profile-value">{{ user.fullname }}</div></div>
+          <div class="profile-row"><div class="profile-label">Email</div><div class="profile-value">{{ user.email }}</div></div>
+          <div class="profile-row"><div class="profile-label">Age</div><div class="profile-value">{{ user.age or 'N/A' }}</div></div>
+          <div class="profile-row"><div class="profile-label">Date of Birth</div><div class="profile-value">{{ user.dob or 'N/A' }}</div></div>
+          <div class="profile-row"><div class="profile-label">College</div><div class="profile-value">{{ user.college or 'N/A' }}</div></div>
+          <div class="profile-row"><div class="profile-label">Details</div><div class="profile-value" style="white-space: pre-wrap;">{{ user.details or 'N/A' }}</div></div>
+        </div>
+        <a href="{{ url_for('edit_profile') }}" class="btn-edit">Edit Profile</a>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <h3>Learning Calendar</h3>
+      <div class="calendar" id="calendar">
+        <div class="nav">
+          <button onclick="changeMonth(-1)" aria-label="Previous Month">❮</button>
+          <span id="month-year"></span>
+          <button onclick="changeMonth(1)" aria-label="Next Month">❯</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th>
+              <th>Thu</th><th>Fri</th><th>Sat</th>
+            </tr>
+          </thead>
+          <tbody id="calendar-body"></tbody>
+        </table>
+      </div>
+
+      <h4 class="mt-5">About LearnX Academy</h4>
+      <div class="about-html">
+        <p>
+          Welcome to <strong>LearnX Academy</strong> — your personalized learning platform for mastering skills in coding, design, business, and more.
+        </p>
+        <p>
+          Track your progress through our visual dashboard, maintain daily learning streaks, and get recognized for your dedication.
+        </p>
+        <p>
+          LearnX isn't just about courses — it's about building your future.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const calendarBody = document.getElementById("calendar-body");
+    const monthYear = document.getElementById("month-year");
+
+    let currentDate = new Date();
+    let currentMonth = currentDate.getMonth();
+    let currentYear = currentDate.getFullYear();
+
+    function generateCalendar(month, year) {
+      calendarBody.innerHTML = "";
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const today = new Date();
+
+      const monthNames = ["January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December" ];
+
+      monthYear.textContent = `${monthNames[month]} ${year}`;
+
+      let date = 1;
+      for (let i = 0; i < 6; i++) {
+        const row = document.createElement("tr");
+        for (let j = 0; j < 7; j++) {
+          const cell = document.createElement("td");
+          if (i === 0 && j < firstDay) {
+            cell.textContent = "";
+          } else if (date > daysInMonth) {
+            cell.textContent = "";
+          } else {
+            cell.textContent = date;
+            if (date === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
+              cell.classList.add("today");
+            }
+            date++;
+          }
+          row.appendChild(cell);
+        }
+        calendarBody.appendChild(row);
+      }
+    }
+    
+    function changeMonth(offset)
+    {
+      currentMonth += offset;
+      if (currentMonth < 0) 
+      {
+        currentMonth = 11;
+        currentYear--;
+      } 
+      else if (currentMonth>11) 
+      {
+        currentMonth=0;
+        currentYear++;
+      }
+      generateCalendar(currentMonth, currentYear);
+    }
+    generateCalendar(currentMonth, currentYear);
+  </script>
+
+</body>
+</html>

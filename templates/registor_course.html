@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Courses</title>
+</head>
+<body>
+  <h2>Available Courses</h2>
+
+  <!-- Display flash messages with categories (success, danger, etc.) -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <ul>
+        {% for category, message in messages %}
+          <li class="{{ category }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <div id="coursesContainer">
+    {% for course in courses %}
+      <div class="card" style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+        <h3>{{ course[1] }}</h3>
+        <p>{{ course[2] }}</p>
+        <p><strong>Instructor:</strong> {{ course[3] }}</p>
+        <form action="{{ url_for('register_course') }}" method="post">
+          <!-- CSRF protection token -->
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <!-- Hidden input with course ID -->
+          <input type="hidden" name="course_id" value="{{ course[0] }}">
+          <button type="submit">Start Learning</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+</body>
+</html>

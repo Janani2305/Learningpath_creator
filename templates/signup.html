@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign Up - LearnX Academy</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body, html {
+      height: 100%;
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #121212;
+    }
+
+    header, footer {
+      background-color: #222;
+      color: #ccc;
+      text-align: center;
+      padding: 15px 0;
+      box-shadow: 0 4px 6px rgba(255, 255, 255, 0.1);
+    }
+
+    .container-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 1000px;
+      margin: 40px auto;
+      gap: 20px;
+    }
+
+    .rainbow-border {
+      position: relative;
+      border-radius: 15px;
+      background: #2c2c2c;
+      overflow: hidden;
+      padding: 30px 25px;
+      flex: 1 1 400px;
+      color: #eee;
+      z-index: 1;
+    }
+
+    .rainbow-border::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      border-radius: 15px;
+      padding: 2px;
+      background: linear-gradient(270deg, red, orange, yellow, green, blue, indigo, violet, red);
+      background-size: 600% 600%;
+      animation: rainbowAnimation 12s linear infinite;
+      z-index: -1;
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: destination-out;
+              mask-composite: exclude;
+    }
+
+    @keyframes rainbowAnimation {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    .info-panel h2,
+    .form-panel h2 {
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .info-panel p,
+    .info-panel ul {
+      font-size: 1.05rem;
+      color: #ccc;
+    }
+
+    .info-panel ul {
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .info-panel ul li {
+      padding-left: 25px;
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .info-panel ul li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: #76ff03;
+      font-weight: bold;
+    }
+
+    .form-control {
+      background-color: #444;
+      border: 1px solid #666;
+      color: #eee;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .form-control:focus {
+      border-color: #9acd32;
+      box-shadow: 0 0 10px rgba(154, 205, 50, 0.5);
+      background-color: #555;
+    }
+
+    .btn-primary {
+      background-color: #666 !important;
+      border: 1px solid #888 !important;
+      padding: 12px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #eee !important;
+    }
+
+    .btn-primary:hover {
+      background-color: #777 !important;
+      color: #fff !important;
+    }
+
+    .login-link {
+      margin-top: 15px;
+      text-align: center;
+      color: #ccc;
+      font-size: 0.95rem;
+    }
+
+    .login-link a {
+      color: #9acd32;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .container-box {
+        flex-direction: column;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🌟 LearnX Academy</h1>
+  </header>
+
+  <div class="container-box">
+
+    <!-- Why Join Panel -->
+    <div class="rainbow-border info-panel" style="flex: 1 1 480px; max-width: 480px;">
+      <h2>Why Join LearnX?</h2>
+      <p>At LearnX Academy, we’re redefining online education with interactive and career-driven content:</p>
+      <ul>
+        <li>Expert-led video courses</li>
+        <li>Hands-on project learning</li>
+        <li>Personalized learning paths</li>
+        <li>Progress tracking & certifications</li>
+      </ul>
+    </div>
+
+    <!-- Sign Up Form + Login Link in one box -->
+    <div class="rainbow-border form-panel" style="flex: 1 1 480px; max-width: 480px; display: flex; flex-direction: column;">
+      <h2>Create Account</h2>
+      <form method="POST" action="{{ url_for('signup') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        
+        <input type="text" class="form-control" name="fullname" placeholder="Full Name" required>
+        <input type="email" class="form-control" name="email" placeholder="Email Address" required>
+        <input type="password" class="form-control" name="password" placeholder="Password" required>
+        <input type="date" class="form-control" name="dob" placeholder="Date of Birth">
+        <input type="text" class="form-control" name="college" placeholder="Degree / Qualification">
+        
+        <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+      </form>
+
+      <div class="login-link" style="margin-top: 20px;">
+        Already have an account? <a href="{{ url_for('login') }}">Login here</a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2025 LearnX Academy. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

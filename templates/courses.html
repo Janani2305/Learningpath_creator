@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Courses</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <style>
+    body, html {
+      margin: 0; padding: 0; background-color: #000;
+      font-family: 'Poppins', sans-serif;
+      color: #ccc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #000;
+      color: #ccc;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      height: 2px;
+      left: 40px; right: 40px;
+      bottom: 0;
+      border-radius: 2px;
+      background: linear-gradient(to right, violet, purple);
+    }
+    header .logo {
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+    header nav a {
+      color: #ccc;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 600;
+      transition: color 0.3s ease;
+      font-size: 0.8rem;
+    }
+    header nav a:hover,
+    header nav a.active {
+      color: violet;
+      text-decoration: underline;
+    }
+    .container {
+      flex-grow: 1;
+      margin: 40px auto;
+      max-width: 1200px;
+      padding: 0 15px;
+    }
+    h2 {
+      color: violet;
+      font-weight: 700;
+      font-size: 1.8rem;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    #coursesContainer {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+    .card {
+      background-color: rgba(34, 34, 34, 0.75);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 25px rgba(186, 85, 211, 0.3);
+      border: 1.5px solid violet;
+      border-radius: 20px;
+      padding: 50px 40px;
+      color: #ddd;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      min-height: 350px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h4 {
+      color: white !important;
+      margin-bottom: 25px;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    .card p {
+      flex-grow: 1;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 40px rgba(238, 130, 238, 0.6);
+    }
+    .btn-primary {
+      background-color: transparent !important;
+      border: 2.5px solid violet !important;
+      color: violet !important;
+      padding: 12px 28px;
+      font-weight: 700;
+      border-radius: 12px;
+      transition: box-shadow 0.3s ease, color 0.3s ease, background-color 0.3s ease;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 15px 4px violet;
+    }
+    footer {
+      background: #000;
+      color: #ccc;
+      text-align: center;
+      font-size: 0.9rem;
+      padding: 20px 40px;
+      margin-top: 40px;
+      position: relative;
+      z-index: 2;
+    }
+    footer::before {
+      content: "";
+      position: absolute;
+      height: 2px;
+      left: 40px; right: 40px;
+      top: 0;
+      border-radius: 2px;
+      background: linear-gradient(to right, purple, violet);
+    }
+    @media (max-width: 991px) {
+      #coursesContainer {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 575px) {
+      #coursesContainer {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">LearningApp</div>
+    <nav>
+     <nav>
+  <a href="{{ url_for('dashboard') }}">Dashboard</a>
+  <a href="{{ url_for('about') }}">About</a>
+  <a href="{{ url_for('courses') }}" class="active">Courses</a>
+  <a href="{{ url_for('logout') }}">Logout</a>
+</nav>
+
+    </nav>
+  </header>
+
+  <main class="container" role="main">
+    <h2>Available Courses</h2>
+    <div id="coursesContainer">
+      <!-- 23 Hardcoded Courses -->
+      <div class="card"><h4>HTML Fundamentals</h4><p>Learn the structure of web pages using HTML5.</p><a href="{{url_for('html_learning')}}" class="btn btn-primary">Start Learning</a></div>
+      <div class="card"><h4>CSS Mastery</h4><p>Style beautiful, responsive sites with modern CSS.</p><a href="#" class="btn btn-primary">Start Learning</a></div>
+      <div class="card"><h4>JavaScript Basics</h4><p>Add interactivity and logic to your websites using JS.</p><a href="#" class="btn btn-primary">Start Learning</a></div>
+      <div class="card"><h4>Python Programming</h4><p>Get started with one of the most popular programming languages.</p><a href="#" class="btn btn-primary">Start Learning</a></div>
+      <div class="card"><h4>Flask Web Development</h4><p>Create dynamic web apps with Flask and Python.</p><a href="#" class="btn btn-primary">Start Learning</a></div>
+      <div class="card"><h4>Django Framework</h4><p>Build full-featured websites fast using Django.</p><a href="#" class="btn btn-primary">Start Learning</a></div>
+      <div class="card"><h4>React JS</h4><p>Learn frontend development with components and hooks.</p><a href="#" class="btn btn-primary">Start Learning</a></div>
+      <div class="card"><h4>Bootstrap 5</h4><p>Quickly design responsive websites with Bootstrap.</p><a href="#" class="btn btn-primary">Start Learning</a></div>
+      <div class="card"><h4>SQL & PostgreSQL</h4><p>Work with databases and learn advanced querying techniques.</p><a href="#" class="btn btn-primary">Start Learning</a></div>
+      <div class="card"><h4>Git & GitHub</h4><p>Track your code and collaborate with version control tools.</p><a href="#" class="btn btn-primary">Start Learning</a></div>
+      <div class="card"><h4>Node.js</h4><p>Build scalable server-side apps using Node and Express.</p><a href="#" class="btn btn-primary">Start Learning</a></div>
+      <div class="card"><h4>MongoDB</h4><p>Use a powerful NoSQL database to store flexible data.</p><a href="#" class="btn btn-primary">Start Learning</a></div>
+      <div class="card"><h4>Linux Essentials</h4><p>Master the command line and manage Linux systems.</p><a href="#" class="btn btn-primary">Start Learning</a></div>
+      <div class="card"><h4>APIs and REST</h4><p>Learn how web APIs work and how to build your own.</p><a href="#" class="btn btn-primary">Start Learning</a></div>
+      <div class="card"><h4>Java Programming</h4><p>Develop robust applications with object-oriented Java.</p><a href="#" class="btn btn-primary">Start Learning</a></div>
+      <div class="card"><h4>C Programming</h4><p>Master the fundamentals of low-level system programming.</p><a href="#" class="btn btn-primary">Start Learning</a></div>
+      <div class="card"><h4>C++ for Developers</h4><p>Enhance your C knowledge with object-oriented programming.</p><a href="#" class="btn btn-primary">Start Learning</a></div>
+      <div class="card"><h4>PHP Web Development</h4><p>Create dynamic websites using PHP and MySQL.</p><a href="#" class="btn btn-primary">Start Learning</a></div>
+      <div class="card"><h4>Data Structures</h4><p>Efficiently organize and manipulate data using classic structures.</p><a href="#" class="btn btn-primary">Start Learning</a></div>
+      <div class="card"><h4>Algorithms</h4><p>Master problem-solving and logical thinking for coding interviews.</p><a href="#" class="btn btn-primary">Start Learning</a></div>
+      <div class="card"><h4>TypeScript</h4><p>Add static types to JavaScript for better scalability.</p><a href="#" class="btn btn-primary">Start Learning</a></div>
+      <div class="card"><h4>Tailwind CSS</h4><p>Build modern UIs faster with utility-first CSS framework.</p><a href="#" class="btn btn-primary">Start Learning</a></div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 LearnX Academy. All rights reserved.
+  </footer>
+
+  <script>
+    document.querySelectorAll('form').forEach(form => {
+      form.addEventListener('submit', e => {
+        const btn = form.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        btn.textContent = 'Registering...';
+      });
+    });
+  </script>
+</body>
+</html>
